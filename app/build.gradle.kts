@@ -14,13 +14,13 @@ android {
 
     defaultConfig {
         applicationId = "com.github.avbox.osc"
-        minSdk = libs.versions.minSdk.get().toInt()
+        minSdk = 21          // Android 5.0（Compose 最低要求，无法再降）
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 34
         versionName = "1.3.0"
         multiDexEnabled = true
         ndk {
-            abiFilters += setOf("arm64-v8a")
+            abiFilters += setOf("arm64-v8a", "x86", "x86_64")  // 加 x86 架构
         }
     }
 
@@ -75,8 +75,8 @@ android {
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_1_8   // Java 8（Android 6.0 兼容）
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
 
     buildFeatures {
@@ -96,7 +96,7 @@ android {
 }
 kotlin {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_21)
+        jvmTarget.set(JvmTarget.JVM_1_8)    // Kotlin 编译到 Java 8 字节码
     }
 }
 ksp {
